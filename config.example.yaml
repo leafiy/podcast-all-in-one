@@ -1,0 +1,89 @@
+# Podcast All-in-One 配置文件示例
+# 复制此文件为 config.yaml 并填入你的配置
+
+# LLM 配置
+llm:
+  # 支持的提供商: openai, anthropic, google, ollama
+  provider: "openai"
+  
+  # OpenAI 配置
+  openai:
+    api_key: "your-openai-api-key"
+    base_url: "https://api.openai.com/v1"
+    model: "gpt-4"
+  
+  # Anthropic 配置
+  anthropic:
+    api_key: "your-anthropic-api-key"
+    model: "claude-3-5-sonnet-20241022"
+  
+  # Google Gemini 配置
+  google:
+    api_key: "your-google-api-key"
+    model: "gemini-pro"
+  
+  # Ollama 配置（本地）
+  ollama:
+    base_url: "http://localhost:11434"
+    model: "llama2"
+
+# TTS 配置（文本转语音）
+tts:
+  # 支持的提供商: openai, elevenlabs, edge-tts
+  provider: "openai"
+  
+  # OpenAI TTS 配置
+  openai:
+    api_key: "your-openai-api-key"
+    model: "tts-1"
+    voice: "alloy"  # alloy, echo, fable, onyx, nova, shimmer
+  
+  # ElevenLabs 配置
+  elevenlabs:
+    api_key: "your-elevenlabs-api-key"
+    voice_id: "your-voice-id"
+  
+  # Edge TTS 配置（免费，无需 API Key）
+  edge_tts:
+    voice: "zh-CN-XiaoxiaoNeural"
+
+# 数据库配置
+database:
+  type: "sqlite"  # sqlite 或 postgresql
+  sqlite:
+    path: "podcast.db"
+  postgresql:
+    host: "localhost"
+    port: 5432
+    database: "podcast"
+    user: "postgres"
+    password: "password"
+
+# 文件存储配置
+storage:
+  upload_dir: "uploads"
+  output_dir: "output"
+  max_file_size_mb: 500
+
+# 服务器配置
+server:
+  host: "0.0.0.0"
+  port: 8000
+  cors_origins:
+    - "http://localhost:8080"
+    - "http://localhost:5173"
+    - "http://localhost:3000"
+
+# Podcast 生成配置
+podcast:
+  # 默认说话人配置
+  speakers:
+    - name: "Speaker 1"
+      voice: "alloy"
+    - name: "Speaker 2"
+      voice: "echo"
+  
+  # 默认输出格式
+  output_format: "mp3"
+  sample_rate: 44100
+  bitrate: "192k"
